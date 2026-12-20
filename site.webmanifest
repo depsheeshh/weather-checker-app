@@ -1,0 +1,18 @@
+{
+  "name": "Langit — Prakiraan Cuaca & Kualitas Udara",
+  "short_name": "Langit Cuaca",
+  "description": "Cek prakiraan cuaca hari ini, per jam, 7 hari ke depan, kualitas udara (AQI), dan indeks UV untuk seluruh kota di Indonesia dan dunia.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1B4F8A",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

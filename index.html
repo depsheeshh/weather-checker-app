@@ -1,28 +1,582 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Langit — Prakiraan Cuaca Hari Ini, Per Jam, 7 Hari &amp; Kualitas Udara</title>
+    <meta name="description" content="Cek prakiraan cuaca hari ini secara akurat di seluruh kota Indonesia dan dunia. Lengkap dengan suhu per jam, prakiraan 7 hari, kualitas udara (AQI), indeks UV, dan kecepatan angin.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="author" content="Langit Cuaca">
+    <meta name="theme-color" content="#1B4F8A" id="meta-theme-color">
+
+    <link rel="canonical" href="https://depsheeshh.github.io/weather-checker-app/" id="canonical-link">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Langit Cuaca">
+    <meta property="og:title" content="Langit — Prakiraan Cuaca Hari Ini, 7 Hari &amp; Kualitas Udara" id="og-title">
+    <meta property="og:description" content="Pantau cuaca real-time, grafik suhu 24 jam, prakiraan 7 hari, kualitas udara (PM2.5/AQI), dan indeks UV untuk seluruh kota di Indonesia dan dunia." id="og-description">
+    <meta property="og:url" content="https://depsheeshh.github.io/weather-checker-app/" id="og-url">
+    <meta property="og:image" content="https://depsheeshh.github.io/weather-checker-app/img/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pratinjau aplikasi prakiraan cuaca Langit">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Langit — Prakiraan Cuaca Hari Ini, 7 Hari &amp; Kualitas Udara">
+    <meta name="twitter:description" content="Prakiraan cuaca akurat per jam, 7 hari ke depan, kualitas udara AQI, dan indeks UV real-time.">
+    <meta name="twitter:image" content="https://depsheeshh.github.io/weather-checker-app/img/og-cover.png">
+
+    <!-- Preconnect for faster CWV -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
+    <link rel="preconnect" href="https://air-quality-api.open-meteo.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <title>Weather App</title>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://depsheeshh.github.io/weather-checker-app/#website",
+          "url": "https://depsheeshh.github.io/weather-checker-app/",
+          "name": "Langit Cuaca",
+          "description": "Prakiraan cuaca hari ini, per jam, 7 hari ke depan, kualitas udara (AQI), dan indeks UV untuk kota di Indonesia dan dunia.",
+          "inLanguage": "id-ID",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://depsheeshh.github.io/weather-checker-app/?kota={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://depsheeshh.github.io/weather-checker-app/#app",
+          "name": "Langit — Prakiraan Cuaca & Kualitas Udara",
+          "url": "https://depsheeshh.github.io/weather-checker-app/",
+          "applicationCategory": "WeatherApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "inLanguage": "id-ID",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://depsheeshh.github.io/weather-checker-app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Dari mana sumber data prakiraan cuaca di Langit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Langit menggunakan model cuaca numerik resolusi tinggi dan data kualitas udara real-time dari Open-Meteo yang memadukan data badan meteorologi nasional dan global seperti ECMWF, NOAA GFS, dan Copernicus CAMS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Seberapa sering data cuaca dan kualitas udara diperbarui?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kondisi cuaca saat ini dan indeks kualitas udara diperbarui setiap jam sesuai zona waktu lokal kota yang dipilih, sementara prakiraan 24 jam dan 7 hari diperbarui berkala mengikuti siklus model meteorologi terbaru."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apa perbedaan suhu udara aktual dengan suhu terasa (Feels Like)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Suhu udara aktual diukur oleh termometer di tempat teduh, sedangkan suhu terasa menggabungkan pengaruh kelembapan udara, radiasi matahari, dan hembusan angin untuk menggambarkan panas atau dingin yang sebenarnya dirasakan kulit."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bagaimana cara mengecek cuaca berdasarkan lokasi saya saat ini?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Klik tombol Lokasi Saya di bilah pencarian bagian atas dan izinkan akses lokasi pada browser. Koordinat Anda hanya dipakai untuk memuat prakiraan cuaca setempat dan tidak disimpan di server."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
-    <div class="container">
-        <h1>Aplikasi Pengecek Cuaca</h1>
-        <input type="text" class="form-control ambilKota" placeholder="Masukkan Kota">
-        <button onclick="getCuaca()" class="btn btn-primary mt-3">Cek Cuaca</button>
+    <a class="skip-link" href="#main-content">Langsung ke prakiraan cuaca</a>
 
-        <div class="cekCuaca hidden">
-            <h2 class="namaKota"></h2>
-            <p class="deskripsi"></p>
-            <p class="temperatur"></p>
-            <img class="img-fluid icon" src="" alt="">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="./" class="brand" aria-label="Langit — Beranda Prakiraan Cuaca">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+                        <rect width="32" height="32" rx="9" fill="currentColor" fill-opacity="0.12"/>
+                        <circle cx="20.5" cy="12" r="4.8" fill="#F59E0B"/>
+                        <path d="M9.5 22.5h12.8a4.4 4.4 0 0 0 .7-8.75A6.3 6.3 0 0 0 10.7 14.7a4.1 4.1 0 0 0-1.2 7.8Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Langit</span>
+                    <span class="brand-tagline">Prakiraan Cuaca</span>
+                </span>
+            </a>
+
+            <div class="search-cluster">
+                <form class="search-form" id="search-form" role="search" autocomplete="off" novalidate>
+                    <label for="city-input" class="sr-only">Cari nama kota atau kabupaten</label>
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="9" r="6"/>
+                            <path d="m14 14 3.5 3.5"/>
+                        </svg>
+                    </span>
+                    <input
+                        type="search"
+                        id="city-input"
+                        class="search-input"
+                        name="kota"
+                        placeholder="Cari kota... (mis. Bandung, Tokyo, Surabaya)"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="search-suggestions"
+                        aria-activedescendant=""
+                    >
+                    <button type="submit" class="search-submit">Cari</button>
+                    <ul id="search-suggestions" class="suggestions-list" role="listbox" aria-label="Saran lokasi" hidden></ul>
+                </form>
+
+                <button type="button" id="geo-btn" class="icon-btn" title="Gunakan lokasi saya saat ini" aria-label="Deteksi lokasi saya">
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="10" cy="10" r="3"/>
+                        <path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18"/>
+                        <circle cx="10" cy="10" r="6.5" stroke-opacity="0.35"/>
+                    </svg>
+                    <span class="btn-label">Lokasi Saya</span>
+                </button>
+            </div>
+
+            <div class="unit-switch" role="group" aria-label="Pilih satuan suhu">
+                <button type="button" class="unit-btn is-active" data-unit="C" aria-pressed="true">°C</button>
+                <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+            </div>
         </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>
-<script src="scripts.js"></script>
+        <nav class="city-bar" aria-label="Kota tersimpan dan kota populer">
+            <div class="city-bar-inner" id="city-chips">
+                <!-- Populated dynamically with saved + popular Indonesian cities -->
+                <a class="city-chip" href="?kota=Jakarta" data-city="Jakarta">Jakarta</a>
+                <a class="city-chip" href="?kota=Bandung" data-city="Bandung">Bandung</a>
+                <a class="city-chip" href="?kota=Surabaya" data-city="Surabaya">Surabaya</a>
+                <a class="city-chip" href="?kota=Yogyakarta" data-city="Yogyakarta">Yogyakarta</a>
+                <a class="city-chip" href="?kota=Denpasar" data-city="Denpasar">Denpasar</a>
+                <a class="city-chip" href="?kota=Medan" data-city="Medan">Medan</a>
+                <a class="city-chip" href="?kota=Makassar" data-city="Makassar">Makassar</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="page-shell">
+        <div id="status-banner" class="status-banner" role="alert" aria-live="polite" hidden>
+            <span id="status-message"></span>
+            <button type="button" id="status-retry" class="status-retry" hidden>Coba Lagi</button>
+        </div>
+
+        <!-- Primary Hero Weather Overview -->
+        <section class="hero-card theme-clear-day is-loading" id="hero-card" aria-labelledby="city-heading" aria-live="polite">
+            <div class="hero-top">
+                <div class="hero-location">
+                    <p class="hero-eyebrow" id="hero-eyebrow">Prakiraan Cuaca Saat Ini</p>
+                    <h1 id="city-heading" class="hero-city">Memuat lokasi…</h1>
+                    <p class="hero-submeta" id="hero-submeta">Mengambil data meteorologi terbaru</p>
+                </div>
+
+                <div class="hero-actions">
+                    <button type="button" id="save-city-btn" class="hero-action-btn" aria-pressed="false" title="Simpan kota ke daftar favorit">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 2.7 12.25 7.3l5.05.73-3.65 3.56.86 5.03L10 14.24l-4.51 2.38.86-5.03L2.7 8.03l5.05-.73L10 2.7Z"/>
+                        </svg>
+                        <span id="save-city-label">Simpan</span>
+                    </button>
+                    <button type="button" id="share-btn" class="hero-action-btn" title="Salin tautan cuaca kota ini">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="15" cy="4.5" r="2.2"/>
+                            <circle cx="5" cy="10" r="2.2"/>
+                            <circle cx="15" cy="15.5" r="2.2"/>
+                            <path d="M7 8.9 13 5.6M7 11.1l6 3.3"/>
+                        </svg>
+                        <span id="share-label">Bagikan</span>
+                    </button>
+                    <button type="button" id="refresh-btn" class="hero-action-btn" title="Perbarui data cuaca" aria-label="Perbarui data cuaca">
+                        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16.5 10a6.5 6.5 0 1 1-1.6-4.27"/>
+                            <path d="M16.5 3.5v3.2h-3.2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-body">
+                <div class="hero-primary">
+                    <div class="hero-icon-wrap" id="hero-icon" aria-hidden="true"></div>
+                    <div class="hero-temp-block">
+                        <div class="hero-temp" id="hero-temp">--°</div>
+                        <p class="hero-condition" id="hero-condition">Menyiapkan prakiraan…</p>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-label">Terasa seperti</span>
+                        <strong class="hero-stat-value" id="hero-feels">--°</strong>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-label">Tertinggi / Terendah</span>
+                        <strong class="hero-stat-value" id="hero-minmax">--° / --°</strong>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-label">Peluang Hujan</span>
+                        <strong class="hero-stat-value" id="hero-rain">--%</strong>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-label">Kualitas Udara</span>
+                        <strong class="hero-stat-value" id="hero-aqi-short">--</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-footer">
+                <p class="hero-advisory" id="hero-advisory">Memuat rekomendasi kondisi cuaca hari ini…</p>
+                <span class="hero-updated" id="hero-updated"></span>
+            </div>
+        </section>
+
+        <!-- Main Weather Dashboard Grid -->
+        <div class="dashboard-grid">
+            <div class="dashboard-main">
+                <!-- 24-Hour Forecast Panel -->
+                <section class="panel" aria-labelledby="hourly-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="hourly-heading" class="panel-title">Prakiraan 24 Jam</h2>
+                            <p class="panel-subtitle" id="hourly-subtitle">Tren suhu dan peluang hujan per jam</p>
+                        </div>
+                        <div class="segmented-control" role="tablist" aria-label="Pilih grafik per jam">
+                            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-chart-mode="temp">Suhu</button>
+                            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="rain">Hujan</button>
+                            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-chart-mode="wind">Angin</button>
+                        </div>
+                    </div>
+
+                    <div class="chart-frame" id="hourly-chart-wrap" aria-label="Grafik prakiraan 24 jam">
+                        <!-- Rendered inline SVG chart -->
+                    </div>
+
+                    <div class="hourly-strip" id="hourly-strip" aria-label="Rincian cuaca per jam">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Atmospheric & Air Quality Instruments -->
+                <section class="metrics-section" aria-labelledby="metrics-heading">
+                    <div class="section-head">
+                        <h2 id="metrics-heading" class="section-title">Kondisi Atmosfer &amp; Kualitas Udara</h2>
+                        <p class="section-desc">Indikator lingkungan waktu nyata di lokasi terpilih</p>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <!-- Air Quality Card -->
+                        <article class="metric-card">
+                            <div class="metric-head">
+                                <span class="metric-label">Kualitas Udara (AQI)</span>
+                                <span class="badge" id="aqi-badge">--</span>
+                            </div>
+                            <div class="metric-value-row">
+                                <strong class="metric-value" id="aqi-value">--</strong>
+                                <span class="metric-unit">US AQI</span>
+                            </div>
+                            <div class="scale-bar aqi-scale" aria-hidden="true">
+                                <span class="scale-thumb" id="aqi-thumb" style="left: 10%;"></span>
+                            </div>
+                            <p class="metric-detail" id="aqi-detail">PM2.5: -- µg/m³ · PM10: -- µg/m³</p>
+                        </article>
+
+                        <!-- UV Index Card -->
+                        <article class="metric-card">
+                            <div class="metric-head">
+                                <span class="metric-label">Indeks UV</span>
+                                <span class="badge" id="uv-badge">--</span>
+                            </div>
+                            <div class="metric-value-row">
+                                <strong class="metric-value" id="uv-value">--</strong>
+                                <span class="metric-unit" id="uv-max-label">Maks hari ini --</span>
+                            </div>
+                            <div class="scale-bar uv-scale" aria-hidden="true">
+                                <span class="scale-thumb" id="uv-thumb" style="left: 10%;"></span>
+                            </div>
+                            <p class="metric-detail" id="uv-detail">Memuat rekomendasi perlindungan UV…</p>
+                        </article>
+
+                        <!-- Wind & Compass Card -->
+                        <article class="metric-card metric-card-wind">
+                            <div class="wind-info">
+                                <div class="metric-head">
+                                    <span class="metric-label">Angin</span>
+                                </div>
+                                <div class="metric-value-row">
+                                    <strong class="metric-value" id="wind-speed">--</strong>
+                                    <span class="metric-unit">km/j</span>
+                                </div>
+                                <p class="metric-detail" id="wind-dir-label">Arah --</p>
+                                <p class="metric-subdetail" id="wind-gust-label">Hembusan maks -- km/j</p>
+                            </div>
+                            <div class="compass-wrap" aria-hidden="true">
+                                <svg viewBox="0 0 88 88" width="80" height="80" class="compass-svg">
+                                    <circle cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1.5"/>
+                                    <circle cx="44" cy="44" r="30" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="2 4"/>
+                                    <text x="44" y="15" text-anchor="middle" class="compass-cardinal">U</text>
+                                    <text x="74" y="47" text-anchor="middle" class="compass-cardinal">T</text>
+                                    <text x="44" y="80" text-anchor="middle" class="compass-cardinal">S</text>
+                                    <text x="14" y="47" text-anchor="middle" class="compass-cardinal">B</text>
+                                    <g id="compass-needle" transform="rotate(0 44 44)">
+                                        <path d="M44 21 48.5 44 44 40 39.5 44Z" fill="#1B4F8A"/>
+                                        <path d="M44 67 48.5 44 44 48 39.5 44Z" fill="currentColor" fill-opacity="0.25"/>
+                                        <circle cx="44" cy="44" r="3.2" fill="#FFFFFF" stroke="#1B4F8A" stroke-width="1.8"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </article>
+
+                        <!-- Humidity & Dew Point Card -->
+                        <article class="metric-card">
+                            <div class="metric-head">
+                                <span class="metric-label">Kelembapan</span>
+                                <span class="badge" id="humidity-badge">--</span>
+                            </div>
+                            <div class="metric-value-row">
+                                <strong class="metric-value" id="humidity-value">--%</strong>
+                            </div>
+                            <div class="mini-meter" aria-hidden="true">
+                                <div class="mini-meter-fill" id="humidity-bar" style="width: 0%;"></div>
+                            </div>
+                            <p class="metric-detail" id="dewpoint-detail">Titik embun --°</p>
+                        </article>
+
+                        <!-- Sunrise & Sunset Solar Arc Card -->
+                        <article class="metric-card">
+                            <div class="metric-head">
+                                <span class="metric-label">Matahari</span>
+                                <span class="metric-chip" id="daylight-duration">-- jam</span>
+                            </div>
+                            <div class="solar-arc-wrap" id="solar-arc-wrap" aria-hidden="true">
+                                <!-- Rendered SVG solar arc -->
+                            </div>
+                            <div class="solar-times">
+                                <div>
+                                    <span class="solar-label">Terbit</span>
+                                    <strong class="solar-time" id="sunrise-time">--:--</strong>
+                                </div>
+                                <div class="solar-right">
+                                    <span class="solar-label">Terbenam</span>
+                                    <strong class="solar-time" id="sunset-time">--:--</strong>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Pressure & Visibility Card -->
+                        <article class="metric-card">
+                            <div class="metric-head">
+                                <span class="metric-label">Tekanan &amp; Visibilitas</span>
+                                <span class="badge" id="pressure-badge">--</span>
+                            </div>
+                            <div class="metric-value-row">
+                                <strong class="metric-value" id="pressure-value">--</strong>
+                                <span class="metric-unit">hPa</span>
+                            </div>
+                            <div class="dual-stats">
+                                <div>
+                                    <span class="dual-label">Jarak Pandang</span>
+                                    <strong class="dual-value" id="visibility-value">-- km</strong>
+                                </div>
+                                <div>
+                                    <span class="dual-label">Tutupan Awan</span>
+                                    <strong class="dual-value" id="cloud-value">--%</strong>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: 7-Day Forecast & Practical Activity Index -->
+            <aside class="dashboard-side">
+                <section class="panel" aria-labelledby="daily-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="daily-heading" class="panel-title">Prakiraan 7 Hari</h2>
+                            <p class="panel-subtitle">Klik hari untuk melihat rincian harian</p>
+                        </div>
+                    </div>
+                    <ul class="daily-list" id="daily-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </section>
+
+                <section class="panel" aria-labelledby="activity-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="activity-heading" class="panel-title">Indeks Aktivitas Hari Ini</h2>
+                            <p class="panel-subtitle">Berdasarkan suhu, hujan, UV, dan kualitas udara</p>
+                        </div>
+                    </div>
+                    <ul class="activity-list" id="activity-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Editorial & SEO Reference Sections -->
+        <section class="editorial-section" aria-labelledby="cities-heading">
+            <div class="section-head">
+                <h2 id="cities-heading" class="section-title">Prakiraan Cuaca Kota Besar di Indonesia</h2>
+                <p class="section-desc">Pilih kota untuk membuka tautan prakiraan cuaca langsung yang dapat dibagikan</p>
+            </div>
+            <div class="region-grid">
+                <article class="region-card">
+                    <h3>Jawa &amp; Bali</h3>
+                    <ul>
+                        <li><a href="?kota=Jakarta" data-city="Jakarta">Cuaca Jakarta</a></li>
+                        <li><a href="?kota=Bandung" data-city="Bandung">Cuaca Bandung</a></li>
+                        <li><a href="?kota=Surabaya" data-city="Surabaya">Cuaca Surabaya</a></li>
+                        <li><a href="?kota=Semarang" data-city="Semarang">Cuaca Semarang</a></li>
+                        <li><a href="?kota=Yogyakarta" data-city="Yogyakarta">Cuaca Yogyakarta</a></li>
+                        <li><a href="?kota=Malang" data-city="Malang">Cuaca Malang</a></li>
+                        <li><a href="?kota=Denpasar" data-city="Denpasar">Cuaca Denpasar</a></li>
+                    </ul>
+                </article>
+                <article class="region-card">
+                    <h3>Sumatra</h3>
+                    <ul>
+                        <li><a href="?kota=Medan" data-city="Medan">Cuaca Medan</a></li>
+                        <li><a href="?kota=Palembang" data-city="Palembang">Cuaca Palembang</a></li>
+                        <li><a href="?kota=Padang" data-city="Padang">Cuaca Padang</a></li>
+                        <li><a href="?kota=Pekanbaru" data-city="Pekanbaru">Cuaca Pekanbaru</a></li>
+                        <li><a href="?kota=Batam" data-city="Batam">Cuaca Batam</a></li>
+                        <li><a href="?kota=Bandar%20Lampung" data-city="Bandar Lampung">Cuaca Bandar Lampung</a></li>
+                        <li><a href="?kota=Banda%20Aceh" data-city="Banda Aceh">Cuaca Banda Aceh</a></li>
+                    </ul>
+                </article>
+                <article class="region-card">
+                    <h3>Kalimantan &amp; Sulawesi</h3>
+                    <ul>
+                        <li><a href="?kota=Balikpapan" data-city="Balikpapan">Cuaca Balikpapan</a></li>
+                        <li><a href="?kota=Pontianak" data-city="Pontianak">Cuaca Pontianak</a></li>
+                        <li><a href="?kota=Banjarmasin" data-city="Banjarmasin">Cuaca Banjarmasin</a></li>
+                        <li><a href="?kota=Samarinda" data-city="Samarinda">Cuaca Samarinda</a></li>
+                        <li><a href="?kota=Makassar" data-city="Makassar">Cuaca Makassar</a></li>
+                        <li><a href="?kota=Manado" data-city="Manado">Cuaca Manado</a></li>
+                        <li><a href="?kota=Palu" data-city="Palu">Cuaca Palu</a></li>
+                    </ul>
+                </article>
+                <article class="region-card">
+                    <h3>Nusa Tenggara, Maluku &amp; Papua</h3>
+                    <ul>
+                        <li><a href="?kota=Mataram" data-city="Mataram">Cuaca Mataram</a></li>
+                        <li><a href="?kota=Kupang" data-city="Kupang">Cuaca Kupang</a></li>
+                        <li><a href="?kota=Labuan%20Bajo" data-city="Labuan Bajo">Cuaca Labuan Bajo</a></li>
+                        <li><a href="?kota=Ambon" data-city="Ambon">Cuaca Ambon</a></li>
+                        <li><a href="?kota=Ternate" data-city="Ternate">Cuaca Ternate</a></li>
+                        <li><a href="?kota=Jayapura" data-city="Jayapura">Cuaca Jayapura</a></li>
+                        <li><a href="?kota=Sorong" data-city="Sorong">Cuaca Sorong</a></li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="editorial-section" aria-labelledby="guide-heading">
+            <div class="section-head">
+                <h2 id="guide-heading" class="section-title">Panduan Membaca Indikator Cuaca</h2>
+                <p class="section-desc">Memahami angka meteorologi agar rencana perjalanan dan aktivitas lebih akurat</p>
+            </div>
+            <div class="guide-grid">
+                <article class="guide-card">
+                    <h3>Indeks Kualitas Udara (US AQI)</h3>
+                    <p>Nilai <strong>0–50 (Baik)</strong> aman untuk seluruh aktivitas luar ruang. Rentang <strong>51–100 (Sedang)</strong> masih dapat diterima namun kelompok sensitif sebaiknya membatasi olahraga berat. Di atas <strong>100</strong>, pertimbangkan masker saat beraktivitas di luar.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>Indeks Radiasi UV</h3>
+                    <p>Skala <strong>0–2 (Rendah)</strong> minim risiko. Pada skala <strong>3–5 (Sedang)</strong> dan <strong>6–7 (Tinggi)</strong>, gunakan tabir surya SPF 30+ serta kacamata hitam. Di wilayah tropis seperti Indonesia, puncak UV biasanya terjadi pukul 11.00–14.00.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>Peluang Hujan (%)</h3>
+                    <p>Persentase peluang hujan menunjukkan kemungkinan terjadinya presipitasi yang terukur di area kota pada jam atau hari tersebut. Peluang di atas <strong>50%</strong> menandakan waktu yang tepat untuk menyiapkan jas hujan atau payung.</p>
+                </article>
+                <article class="guide-card">
+                    <h3>Kelembapan &amp; Titik Embun</h3>
+                    <p>Titik embun di bawah <strong>18°C</strong> terasa sejuk dan kering. Titik embun <strong>21–24°C</strong> mulai terasa lembap khas tropis, sedangkan di atas <strong>24°C</strong> udara terasa gerah dan membuat keringat lebih lambat menguap.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="editorial-section" aria-labelledby="faq-heading">
+            <div class="section-head">
+                <h2 id="faq-heading" class="section-title">Pertanyaan Umum</h2>
+                <p class="section-desc">Informasi singkat mengenai data dan penggunaan aplikasi Langit</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Dari mana sumber data prakiraan cuaca di Langit?</summary>
+                    <p>Langit menggunakan model cuaca numerik resolusi tinggi dan data kualitas udara real-time dari Open-Meteo yang memadukan data badan meteorologi nasional dan global seperti ECMWF, NOAA GFS, dan Copernicus CAMS.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Seberapa sering data cuaca dan kualitas udara diperbarui?</summary>
+                    <p>Kondisi cuaca saat ini dan indeks kualitas udara diperbarui setiap jam sesuai zona waktu lokal kota yang dipilih, sementara prakiraan 24 jam dan 7 hari diperbarui berkala mengikuti siklus model meteorologi terbaru.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Apa perbedaan suhu udara aktual dengan suhu terasa (Feels Like)?</summary>
+                    <p>Suhu udara aktual diukur oleh termometer di tempat teduh, sedangkan suhu terasa menggabungkan pengaruh kelembapan udara, radiasi matahari, dan hembusan angin untuk menggambarkan panas atau dingin yang sebenarnya dirasakan kulit.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Bagaimana cara mengecek cuaca berdasarkan lokasi saya saat ini?</summary>
+                    <p>Klik tombol <strong>Lokasi Saya</strong> di bilah pencarian bagian atas dan izinkan akses lokasi pada browser. Koordinat Anda hanya dipakai untuk memuat prakiraan cuaca setempat dan tidak disimpan di server.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-brand">Langit — Prakiraan Cuaca &amp; Kualitas Udara</p>
+                <p class="footer-note">Data cuaca &amp; kualitas udara disediakan oleh <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Dirancang untuk akses cepat dan akurat di desktop maupun ponsel.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#main-content">Kembali ke atas</a>
+                <a href="sitemap.xml">Peta Situs</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="scripts.js" defer></script>
 </body>
 </html>
